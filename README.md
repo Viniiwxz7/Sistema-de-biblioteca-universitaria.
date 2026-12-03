@@ -161,10 +161,10 @@ biblioteca/
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO.git
+git clone https://github.com/Sistema-de-biblioteca-universitaria.git
 
 # 2. Entre na pasta do projeto
-cd NOME-DO-REPOSITORIO
+cd Sistema-de-biblioteca-universitaria
 
 # 3. Instale as dependências
 npm install
@@ -172,7 +172,3 @@ npm install
 # 4. Execute o cenário de teste
 npx ts-node src/main.ts
 ```
-
-Feito com 💙 por **SEU NOME** como atividade de Programação Orientada a Objetos.
-
-[![GitHub](https://img.shields.io/badge/GitHub-SEU--USUARIO-181717?style=flat&logo=github)](https://github.com/SEU-USUARIO)
