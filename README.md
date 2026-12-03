@@ -32,20 +32,6 @@ Nesta primeira etapa o foco é o **módulo de domínio**, sem interface gráfica
 | Periódico | 3 dias |
 | Equipamento | 1 dia |
 
-## 🎯 Conceitos de POO praticados
-
-| Conceito | Onde aparece |
-|---|---|
-| **Interface** | `Emprestavel` define o contrato que todo item emprestável cumpre |
-| **Classe abstrata** | `ItemAcervo` guarda o que é comum e implementa a interface parcialmente |
-| **Herança** | `Livro`, `DVD`, `Periodico` e `Equipamento` estendem `ItemAcervo` |
-| **Polimorfismo** | Cada tipo devolve o seu próprio `prazoEmprestimoDias()`, e o `Emprestimo` calcula a data prevista sem nenhum `if` por tipo |
-| **Associação** | `Emprestimo` guarda referências a um `Usuario` e a um `ItemAcervo` |
-| **Multiplicidade** | Um usuário (e um item) tem vários empréstimos ao longo do tempo, e cada empréstimo tem exatamente 1 usuário e 1 item |
-| **Agregação** | A `Biblioteca` mantém as listas de usuários, itens e empréstimos |
-| **Exceções personalizadas** | `BibliotecaException` e 4 filhas, uma para cada erro de negócio |
-| **Programar para a interface** | A `Biblioteca` conversa com `ItemAcervo`, sem precisar saber o tipo concreto |
-
 ## 🗺️ Diagrama de classes
 
 > O diagrama abaixo é renderizado automaticamente pelo GitHub. Getters e a maioria dos setters foram omitidos para deixá-lo mais legível.
@@ -141,19 +127,6 @@ classDiagram
 | `-` / `+` | Visibilidade: `private` / `public` |
 | `*` | Método abstrato |
 
-## ⚠️ Exceções
-
-Todas estendem `BibliotecaException`, e cada mensagem diz exatamente o que aconteceu:
-
-| Exceção | Quando acontece | Exemplo de mensagem |
-|---|---|---|
-| `UsuarioNaoEncontradoException` | A matrícula não existe | `Usuário com matrícula 2024-999 não encontrado` |
-| `ItemNaoEncontradoException` | O código do item não existe | `Item com código X999 não encontrado` |
-| `UsuarioBloqueadoException` | O usuário está bloqueado | `Usuário com matrícula 2024-003 está bloqueado` |
-| `ItemIndisponivelException` | O item já está emprestado | `Item com código L001 está indisponível no momento` |
-
-No `emprestar`, as validações seguem esta ordem: primeiro as **existências**, depois o **bloqueio** e por fim a **disponibilidade**.
-
 ## 📁 Estrutura do projeto
 
 ```
@@ -199,38 +172,6 @@ npm install
 # 4. Execute o cenário de teste
 npx ts-node src/main.ts
 ```
-
-## 🧪 Cenário de teste
-
-O `main.ts` cadastra 2 livros, 2 periódicos, 2 DVDs, 2 equipamentos e 3 usuários (um deles bloqueado), e executa:
-
-- ✅ **4 empréstimos** com sucesso, mostrando a data prevista de cada um;
-- ❌ emprestar um item que já está emprestado;
-- ❌ emprestar com matrícula inexistente;
-- ❌ emprestar para um usuário bloqueado;
-- ❌ emprestar com código de item inexistente;
-- ✅ **devoluções**, conferindo que o item volta a ficar disponível;
-- ❌ devolver um item que não está emprestado.
-
-Cada erro é tratado com um `catch` específico (`instanceof`) e imprime uma mensagem própria.
-
-## ✅ Status do desenvolvimento
-
-- [x] Diagrama de classes
-- [x] Interface `Emprestavel` e classe abstrata `ItemAcervo`
-- [x] `Livro`, `DVD`, `Periodico` e `Equipamento`
-- [x] `Usuario` e exceções personalizadas
-- [x] `Emprestimo` e `Biblioteca`
-- [x] Cenário de teste em `main.ts`
-- [ ] Interface gráfica (etapas futuras)
-
-## 🛠️ Tecnologias
-
-- [TypeScript](https://www.typescriptlang.org/)
-- [Node.js](https://nodejs.org/)
-- [ts-node](https://typestrong.github.io/ts-node/)
-
-## 👤 Autor
 
 Feito com 💙 por **SEU NOME** como atividade de Programação Orientada a Objetos.
 
